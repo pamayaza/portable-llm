@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="hiw-title hiw-desc">
+  <title id="hiw-title">How portable-llm works: pack, carry, run</title>
+  <desc id="hiw-desc">Three steps from left to right. Step 1, Pack: llm-pack builds a folder holding the model, llama.cpp and licenses. Step 2, Carry: copy the folder to a USB stick, exFAT or NTFS recommended. Step 3, Run: llm-run starts it on a Windows PC, with a chat page and an OpenAI-style API. A caption below says llm-run points the engine's temp, config and cache folders at data/ inside the pack, and that the browser keeps its own traces.</desc>
+
+  <rect x="0.5" y="0.5" width="899" height="439" rx="20" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+
+  <!-- Card 1 -->
+  <rect x="24" y="28" width="250" height="272" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="58" cy="68" r="20" fill="#2dd4bf"/>
+  <text x="58" y="77" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">1</text>
+  <text x="90" y="77" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#f1f5f9">Pack</text>
+  <rect x="104" y="104" width="26" height="12" rx="3" fill="#5eead4"/>
+  <rect x="104" y="112" width="66" height="44" rx="6" fill="#2dd4bf"/>
+  <text x="149" y="192" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0">llm-pack builds a</text>
+  <text x="149" y="219" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0">folder holding the</text>
+  <text x="149" y="246" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">model, llama.cpp</text>
+  <text x="149" y="273" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">and licenses</text>
+
+  <!-- Arrow 1 -->
+  <line x1="280" y1="164" x2="292" y2="164" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 302 164 L 290 155 L 290 173 Z" fill="#94a3b8"/>
+
+  <!-- Card 2 -->
+  <rect x="306" y="28" width="250" height="272" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="340" cy="68" r="20" fill="#2dd4bf"/>
+  <text x="340" y="77" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">2</text>
+  <text x="372" y="77" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#f1f5f9">Carry</text>
+  <rect x="368" y="114" width="64" height="34" rx="8" fill="#94a3b8"/>
+  <rect x="432" y="122" width="26" height="18" rx="3" fill="#fbbf24"/>
+  <circle cx="384" cy="131" r="4" fill="#0f172a"/>
+  <text x="431" y="192" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0">copy the folder to</text>
+  <text x="431" y="219" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0">a USB stick.</text>
+  <text x="431" y="246" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">exFAT or NTFS</text>
+  <text x="431" y="273" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">recommended</text>
+
+  <!-- Arrow 2 -->
+  <line x1="562" y1="164" x2="574" y2="164" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 584 164 L 572 155 L 572 173 Z" fill="#94a3b8"/>
+
+  <!-- Card 3 -->
+  <rect x="588" y="28" width="288" height="272" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="622" cy="68" r="20" fill="#2dd4bf"/>
+  <text x="622" y="77" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">3</text>
+  <text x="654" y="77" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#f1f5f9">Run</text>
+  <rect x="696" y="104" width="72" height="44" rx="12" fill="#2dd4bf"/>
+  <path d="M 712 146 L 704 162 L 726 146 Z" fill="#2dd4bf"/>
+  <circle cx="716" cy="126" r="4" fill="#0f172a"/>
+  <circle cx="732" cy="126" r="4" fill="#0f172a"/>
+  <circle cx="748" cy="126" r="4" fill="#0f172a"/>
+  <text x="732" y="192" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0">llm-run starts it on</text>
+  <text x="732" y="219" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0">a Windows PC, with</text>
+  <text x="732" y="246" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">a chat page and an</text>
+  <text x="732" y="273" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">OpenAI-style API</text>
+
+  <!-- Caption bar -->
+  <rect x="24" y="324" width="852" height="88" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="54" cy="368" r="6" fill="#fbbf24"/>
+  <text x="76" y="362" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#f1f5f9">llm-run points the engine's temp, config and cache folders</text>
+  <text x="76" y="392" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#f1f5f9">at data/ inside the pack. Your browser keeps its own traces.</text>
+</svg>

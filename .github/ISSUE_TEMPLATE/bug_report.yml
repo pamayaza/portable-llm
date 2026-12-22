@@ -1,0 +1,60 @@
+name: Bug report
+description: Something does not work as the documentation says
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste a real Hugging Face token or any other secret. For security problems, do not open an issue: see SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command you ran and what it printed. Replace any token with a placeholder.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: program
+    attributes:
+      label: Which program?
+      options:
+        - llm-pack
+        - llm-run
+        - llm-wizard
+        - selector page
+        - build or check scripts
+        - documentation
+        - not sure
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: Operating system and version, and the kind of drive the pack is on (for example Windows 11, exFAT USB 3 stick).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The release number or the git commit you built from.
+  - type: input
+    id: backend
+    attributes:
+      label: Backend and model
+      description: For example cpu, vulkan or cuda, and the model file you used.
+  - type: textarea
+    id: log
+    attributes:
+      label: Server log (optional)
+      description: The end of data/logs/llama-server.log inside the pack, if the server started.
+      render: shell

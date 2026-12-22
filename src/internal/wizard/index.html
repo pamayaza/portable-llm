@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portable-llm: create a USB stick</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header__brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <rect class="plug" x="17" y="2.5" width="14" height="12" rx="2.5"></rect>
+      <rect class="hole" x="20.5" y="6" width="3" height="4.5" rx="1"></rect>
+      <rect class="hole" x="24.5" y="6" width="3" height="4.5" rx="1"></rect>
+      <path class="body" d="M19 11h10a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10H21l-9 6.5V37.2A10 10 0 0 1 9 29v-8a10 10 0 0 1 10-10z"></path>
+      <circle class="dot" cx="17.5" cy="25" r="2.4"></circle>
+      <circle class="dot" cx="24" cy="25" r="2.4"></circle>
+      <circle class="dot" cx="30.5" cy="25" r="2.4"></circle>
+    </svg>
+    <div class="header__title">
+      <strong>portable-llm</strong>
+      <span>USB stick wizard</span>
+    </div>
+  </div>
+  <span class="chip"><span class="led led--live" aria-hidden="true"></span>127.0.0.1 only</span>
+</header>
+
+<main class="content">
+  <div class="page-header">
+    <h1>Create a USB <span class="accent">stick</span></h1>
+    <p class="page-header__desc">Four short steps. At the end your models and the program that runs them are on a stick you can plug into other computers.</p>
+  </div>
+
+  <p id="loading" class="loading" role="status">Loading&hellip;</p>
+  <p id="fatal" class="alert" role="alert" hidden></p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+
+  <ol id="steps" class="steps" aria-label="Steps" hidden>
+    <li class="steps__item"><button type="button" class="steps__btn" data-go="1"><span class="steps__num" aria-hidden="true">1</span><span class="steps__label">Where</span><span class="sr-only"></span></button></li>
+    <li class="steps__item"><button type="button" class="steps__btn" data-go="2"><span class="steps__num" aria-hidden="true">2</span><span class="steps__label">Runtimes</span><span class="sr-only"></span></button></li>
+    <li class="steps__item"><button type="button" class="steps__btn" data-go="3"><span class="steps__num" aria-hidden="true">3</span><span class="steps__label">Models</span><span class="sr-only"></span></button></li>
+    <li class="steps__item"><button type="button" class="steps__btn" data-go="4"><span class="steps__num" aria-hidden="true">4</span><span class="steps__label">Build</span><span class="sr-only"></span></button></li>
+  </ol>
+
+  <div id="wizard" class="stack" hidden>
+
+    <!-- Step 1 -->
+    <section id="step-1" class="panel step" data-step="1" aria-labelledby="t1">
+      <div class="panel__head">
+        <h2 id="t1" class="panel__title" tabindex="-1"><span class="index" aria-hidden="true">1</span>Where</h2>
+        <span id="sum-1" class="panel__sum"></span>
+      </div>
+      <p id="lock-1" class="step__lock" hidden></p>
+      <div id="body-1" class="panel__body">
+        <p class="lead">Choose the USB stick that will hold your models. The wizard puts everything in a new folder named <strong>pack</strong> on it and leaves your other files alone.</p>
+        <div class="toolbar">
+          <h3 id="drives-title" class="h3">Drives found</h3>
+          <span class="row">
+            <button id="format-open" class="btn btn--small btn--secondary" type="button" hidden>Format a drive&hellip;</button>
+            <button id="drives-refresh" class="btn btn--small btn--secondary" type="button"><span id="refresh-icon"></span>Look again</button>
+          </span>
+        </div>
+        <p id="drives-loading" class="loading" role="status">Looking for drives&hellip;</p>
+        <div id="drives" class="options" role="radiogroup" aria-labelledby="drives-title"></div>
+        <p id="drives-none" class="note note--warn" hidden>No USB drive found. Plug your stick in, wait a few seconds, then press Look again. You can also type a folder below.</p>
+        <p id="drives-error" class="alert" role="alert"></p>
+        <p id="format-done" class="note" role="status" hidden></p>
+        <div id="format-panel" class="note note--warn stack-s" hidden>
+          <h3 id="format-title" class="h3" tabindex="-1">Format a drive</h3>
+          <p id="format-warn"><strong>This erases everything on the drive.</strong> Use it when the stick is FAT32 (which cannot hold a model of 4 GiB or more) or when you want it empty. It needs administrator rights: Windows will ask for permission, and you must accept.</p>
+          <label for="format-drive" class="field-label">Drive</label>
+          <select id="format-drive" class="input"></select>
+          <label for="format-fs" class="field-label">File system</label>
+          <select id="format-fs" class="input">
+            <option value="exfat">exFAT (recommended: files of any size; Windows, Mac and Linux)</option>
+            <option value="ntfs">NTFS (files of any size; Windows and Linux, Mac can only read it)</option>
+          </select>
+          <label for="format-label" class="field-label">Name of the drive</label>
+          <input id="format-label" class="input" type="text" maxlength="11" autocomplete="off" spellcheck="false" value="PORTABLELLM" aria-describedby="format-label-help">
+          <p id="format-label-help" class="help">Up to 11 letters, digits, spaces, - or _.</p>
+          <label for="format-confirm" id="format-confirm-label" class="field-label">Type the drive letter to confirm</label>
+          <input id="format-confirm" class="input" type="text" maxlength="3" autocomplete="off" spellcheck="false">
+          <div class="actions">
+            <button id="format-go" class="btn btn--primary" type="button" disabled>Erase and format</button>
+            <button id="format-cancel" class="btn btn--secondary" type="button">Cancel</button>
+          </div>
+          <p id="format-status" class="loading" role="status" hidden>Formatting&hellip; Accept the administrator prompt if Windows shows one.</p>
+          <p id="format-error" class="alert" role="alert"></p>
+        </div>
+
+        <h3 id="folder-title" class="h3">Or use a folder</h3>
+        <form id="folder-form" novalidate>
+          <label for="folder" class="field-label">Folder path</label>
+          <div class="row">
+            <input id="folder" class="input input--wide" name="folder" type="text" autocomplete="off" spellcheck="false" placeholder="E:\ or /media/usb" aria-describedby="folder-help">
+            <button id="folder-check" class="btn btn--secondary" type="submit">Check</button>
+          </div>
+          <p id="folder-help" class="help">The folder must already exist. The pack is created inside it, in a sub-folder named pack.</p>
+        </form>
+        <div id="folder-result" class="options options--gap" role="radiogroup" aria-labelledby="folder-title"></div>
+        <p id="folder-error" class="alert" role="alert"></p>
+
+        <p id="dest-help" class="note"></p>
+        <div class="actions">
+          <button id="next-1" class="btn btn--primary" type="button" data-next="2" disabled>Next: Runtimes</button>
+          <span id="hint-1" class="overline">Choose a drive or a folder to continue.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="step-2" class="panel step" data-step="2" aria-labelledby="t2">
+      <div class="panel__head">
+        <h2 id="t2" class="panel__title" tabindex="-1"><span class="index" aria-hidden="true">2</span>Runtimes</h2>
+        <span id="sum-2" class="panel__sum"></span>
+      </div>
+      <p id="lock-2" class="step__lock" hidden></p>
+      <div id="body-2" class="panel__body">
+        <p class="lead">A runtime is the program that runs a model. Tick one for every kind of computer you want the stick to work on.</p>
+        <h3 id="targets-title" class="h3">Computers to support</h3>
+        <p id="targets-loading" class="loading" role="status">Loading the files of this release&hellip;</p>
+        <div id="targets"></div>
+        <p id="targets-dropped" class="note note--warn"></p>
+        <p id="targets-warn" class="note note--warn"></p>
+        <p id="targets-launch" class="note note--warn"></p>
+        <div id="targets-error" class="stack-s" hidden>
+          <p id="targets-error-text" class="alert" role="alert"></p>
+          <button id="targets-retry" class="btn btn--small btn--secondary" type="button">Try again</button>
+        </div>
+
+        <details id="adv-2" class="inline-adv">
+          <summary>Advanced</summary>
+          <label for="release" class="field-label">llama.cpp release</label>
+          <select id="release" class="input select" aria-describedby="release-help"></select>
+          <p id="release-help" class="help"></p>
+          <p class="note">Releases are published by llama.cpp. The wizard picks files that come with a published SHA-256 checksum when it can, so it can prove they arrived intact.</p>
+          <h3 id="targets-adv-title" class="h3" hidden>More choices</h3>
+          <p class="help">Graphics cards for other computers (Vulkan, CUDA) and other variants, with the names of the files they download.</p>
+          <div id="targets-adv"></div>
+        </details>
+
+        <label class="check" for="vcruntime">
+          <input id="vcruntime" type="checkbox" checked>
+          <span class="check__text"><strong>Visual C++ runtime for Windows PCs</strong><span id="vc-help">Some Windows PCs need this free Microsoft component before the model can start. Adding it should let those PCs start without installing anything (tried once in a virtual machine). The files stay under Microsoft's own terms.</span></span>
+        </label>
+
+        <div class="actions">
+          <button id="next-2" class="btn btn--primary" type="button" data-next="3" disabled>Next: Models</button>
+          <span id="hint-2" class="overline">Tick at least one computer to continue.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="step-3" class="panel step" data-step="3" aria-labelledby="t3">
+      <div class="panel__head">
+        <h2 id="t3" class="panel__title" tabindex="-1"><span class="index" aria-hidden="true">3</span>Models</h2>
+        <span id="sum-3" class="panel__sum"></span>
+      </div>
+      <p id="lock-3" class="step__lock" hidden></p>
+      <div id="body-3" class="panel__body">
+        <p class="lead">Add one or more models. Take them from Hugging Face (a website where people share models) or from a file already on this computer. The wizard uses GGUF files, the format of llama.cpp.</p>
+        <form id="inspect-form" novalidate>
+          <label for="hf-ref" class="field-label">Hugging Face link or name</label>
+          <div class="row">
+            <input id="hf-ref" class="input input--wide" name="hf-ref" type="text" autocomplete="off" spellcheck="false" placeholder="owner/model-GGUF" aria-describedby="hf-help">
+            <button id="inspect-btn" class="btn btn--secondary" type="submit">Inspect</button>
+          </div>
+          <p id="hf-help" class="help">Paste the link of a model page, or write it as owner/name. Only GGUF files can be used.</p>
+        </form>
+        <p id="inspect-loading" class="loading" role="status" hidden>Asking Hugging Face&hellip;</p>
+        <p id="inspect-error" class="alert" role="alert"></p>
+        <div id="inspect-result" hidden>
+          <h3 id="repo-title" class="h3 h3--mono"></h3>
+          <div id="license" class="license"></div>
+          <p id="gated" class="note note--warn"></p>
+          <p id="files-help" class="help"></p>
+          <div id="files" class="scroll" role="group" tabindex="0" aria-labelledby="repo-title"></div>
+        </div>
+
+        <form id="local-form" class="block" novalidate>
+          <label for="local-path" class="field-label">Or use a .gguf file on this computer</label>
+          <div class="row">
+            <input id="local-path" class="input input--wide" name="local-path" type="text" autocomplete="off" spellcheck="false" placeholder="/home/user/models/my-model.gguf" aria-describedby="local-help">
+            <button id="local-add" class="btn btn--secondary" type="submit">Add</button>
+          </div>
+          <p id="local-help" class="help">Type or paste the full path of the file. The wizard copies it to the stick.</p>
+        </form>
+        <p id="local-error" class="alert" role="alert"></p>
+
+        <h3 id="chosen-title" class="h3">Chosen models <span id="chosen-count" class="overline"></span></h3>
+        <p id="chosen-empty" class="help">Nothing chosen yet. Inspect a Hugging Face model above, or add a file.</p>
+        <ul id="chosen" class="chosen" aria-labelledby="chosen-title"></ul>
+
+        <div class="actions">
+          <button id="next-3" class="btn btn--primary" type="button" data-next="4" disabled>Next: Build</button>
+          <span id="hint-3" class="overline">Choose at least one model to continue.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section id="step-4" class="panel step" data-step="4" aria-labelledby="t4">
+      <div class="panel__head">
+        <h2 id="t4" class="panel__title" tabindex="-1"><span class="index" aria-hidden="true">4</span>Build</h2>
+        <span id="sum-4" class="panel__sum"></span>
+      </div>
+      <p id="lock-4" class="step__lock" hidden></p>
+      <div id="body-4" class="panel__body">
+        <p class="lead">Check the summary. Nothing is written to the stick until you press Build.</p>
+        <p id="plan-loading" class="loading" role="status" hidden>Checking your choices&hellip;</p>
+        <div id="plan" aria-live="polite"></div>
+
+        <h3 id="licenses-title" class="block-title" hidden>Licenses to read</h3>
+        <ul id="licenses" class="licenses"></ul>
+        <label class="check" for="ack">
+          <input id="ack" type="checkbox">
+          <span class="check__text"><strong>I will read the license of every model before sharing this stick.</strong><span>Models have their own licenses. Some do not allow sharing or selling copies.</span></span>
+        </label>
+
+        <details id="adv-4" class="inline-adv">
+          <summary>Advanced</summary>
+          <label class="check" for="reuse">
+            <input id="reuse" type="checkbox">
+            <span class="check__text"><strong>Add to the pack already in this folder</strong><span>Only tick this if the folder already holds a pack and you want to add to it. Otherwise the wizard stops instead of touching it.</span></span>
+          </label>
+        </details>
+
+        <div class="actions">
+          <button id="build" class="btn btn--primary" type="button" disabled><span id="build-icon"></span>Build the USB stick</button>
+          <span id="build-hint" class="overline"></span>
+        </div>
+        <p id="build-error" class="alert" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Progress and result -->
+    <section id="run" class="panel" aria-labelledby="t5" hidden>
+      <div class="panel__head">
+        <h2 id="t5" class="panel__title" tabindex="-1">Building your USB stick</h2>
+      </div>
+      <div class="panel__body">
+        <div id="result"></div>
+        <div id="run-status" class="boot">
+          <div id="run-bar" class="boot__bar boot__bar--pct" aria-hidden="true"><span id="run-fill"></span></div>
+          <p class="boot__line"><span id="run-led" class="led" aria-hidden="true"></span><span id="run-title"></span></p>
+          <p id="run-detail" class="boot__detail"></p>
+        </div>
+        <ol id="run-steps" class="run-steps"></ol>
+        <h3 id="log-title" class="h3">Log</h3>
+        <div id="log" class="log" role="log" aria-live="off" tabindex="0" aria-labelledby="log-title"></div>
+        <div class="actions">
+          <button id="cancel" class="btn btn--secondary" type="button">Cancel the build</button>
+        </div>
+        <p id="run-error" class="alert" role="alert"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>To stop, press Ctrl+C in the llm-wizard window.</p>
+  <p>This page is only reachable from this computer.</p>
+</footer>
+
+<template id="icon-usb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="9" rx="1.5"></rect><path d="M10.5 6v2M13.5 6v2"></path><rect x="6" y="12" width="12" height="9" rx="2"></rect></svg></template>
+<template id="icon-drive"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M3 14h18M16.5 16.5h.01M13.5 16.5h.01"></path></svg></template>
+<template id="icon-folder"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></template>
+<template id="icon-cpu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="0.5"></rect><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"></path></svg></template>
+<template id="icon-gpu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="6.5" width="20" height="10" rx="2"></rect><circle cx="9" cy="11.5" r="2.6"></circle><path d="M15 9.5h4M15 13.5h4M5 16.5v2.5M9 16.5v2.5"></path></svg></template>
+<template id="icon-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></template>
+<template id="icon-play"><svg class="icon icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"></path></svg></template>
+<template id="icon-refresh"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"></path></svg></template>
+<template id="icon-model"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></svg></template>
+<template id="icon-file"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4"></path></svg></template>
+<script src="/app.js"></script>
+</body>
+</html>

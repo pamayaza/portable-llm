@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="bc-title bc-desc">
+  <title id="bc-title">How llm-run picks a backend</title>
+  <desc id="bc-desc">A decision flow. llm-run looks at the PC and at the pack. First question: is an NVIDIA card found and is there a CUDA runtime in the pack? If yes, it uses CUDA. If no, second question: is the Vulkan loader or any graphics card found, and is there a Vulkan runtime in the pack? If yes, it uses Vulkan. If no, it uses the CPU, which works on every PC and is the slowest. A note says you can override the choice in the selector page or with the backend option.</desc>
+  <style>
+    .f{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .t{font-size:22px;font-weight:700;fill:#f1f5f9}
+    .b{font-size:16px;fill:#e2e8f0}
+    .m{font-size:14px;fill:#cbd5e1}
+    .y{font-size:15px;font-weight:700;fill:#2dd4bf}
+    .o{font-size:15px;font-weight:700;fill:#fbbf24}
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="439" rx="20" fill="#0f172a" stroke="#334155"/>
+
+  <!-- Start -->
+  <rect x="24" y="60" width="150" height="96" rx="14" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text class="f b" x="99" y="96" text-anchor="middle">llm-run looks</text>
+  <text class="f b" x="99" y="118" text-anchor="middle">at this PC and</text>
+  <text class="f b" x="99" y="140" text-anchor="middle">at the pack</text>
+  <line x1="178" y1="108" x2="198" y2="108" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 212 108 L 198 99 L 198 117 Z" fill="#94a3b8"/>
+
+  <!-- Question 1 -->
+  <rect x="214" y="60" width="300" height="96" rx="14" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text class="f b" x="364" y="96" text-anchor="middle">NVIDIA card found and a</text>
+  <text class="f b" x="364" y="118" text-anchor="middle">CUDA runtime in the pack?</text>
+  <line x1="518" y1="108" x2="560" y2="108" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 574 108 L 560 99 L 560 117 Z" fill="#2dd4bf"/>
+  <text class="f y" x="528" y="98">yes</text>
+  <rect x="580" y="60" width="296" height="96" rx="14" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text class="f t" x="600" y="98">CUDA</text>
+  <text class="f m" x="600" y="124">Uses the NVIDIA graphics card</text>
+
+  <!-- no 1 -->
+  <line x1="364" y1="160" x2="364" y2="184" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 364 198 L 355 184 L 373 184 Z" fill="#94a3b8"/>
+  <text class="f o" x="378" y="184">no</text>
+
+  <!-- Question 2 -->
+  <rect x="214" y="200" width="300" height="96" rx="14" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text class="f b" x="364" y="236" text-anchor="middle">Vulkan loader or a GPU found,</text>
+  <text class="f b" x="364" y="258" text-anchor="middle">and a Vulkan runtime in the pack?</text>
+  <line x1="518" y1="248" x2="560" y2="248" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 574 248 L 560 239 L 560 257 Z" fill="#2dd4bf"/>
+  <text class="f y" x="528" y="238">yes</text>
+  <rect x="580" y="200" width="296" height="96" rx="14" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text class="f t" x="600" y="238">Vulkan</text>
+  <text class="f m" x="600" y="264">Many cards: AMD, Intel, NVIDIA</text>
+
+  <!-- no 2 -->
+  <line x1="364" y1="300" x2="364" y2="324" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 364 338 L 355 324 L 373 324 Z" fill="#94a3b8"/>
+  <text class="f o" x="378" y="324">no</text>
+
+  <!-- CPU -->
+  <rect x="214" y="340" width="300" height="76" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text class="f t" x="234" y="372">CPU</text>
+  <text class="f m" x="234" y="398">Works on every PC, but is the slowest</text>
+
+  <!-- Override note -->
+  <rect x="580" y="320" width="296" height="96" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="604" cy="346" r="6" fill="#fbbf24"/>
+  <text class="f m" x="620" y="351">You can always override it:</text>
+  <text class="f m" x="600" y="376">choose a backend in the selector</text>
+  <text class="f m" x="600" y="396">page, or pass --backend.</text>
+</svg>

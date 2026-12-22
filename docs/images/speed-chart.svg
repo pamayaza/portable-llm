@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="sc-title sc-desc">
+  <title id="sc-title">Generation speed measured once on one PC</title>
+  <desc id="sc-desc">A horizontal bar chart of tokens per second, higher is faster. Qwen3-0.6B on the CPU: about 106. Nemotron 3 Nano 4B on a Vulkan GPU: about 52.7. Nemotron 3 Nano 4B on the CPU: about 25.6. Nemotron Nano 9B v2 on the CPU: about 9.2. A note says these are single measurements on one PC, with one request per model, a warm disk cache and not from a USB stick, and are not a benchmark.</desc>
+  <style>
+    .f{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .h{font-size:20px;font-weight:700;fill:#f1f5f9}
+    .b{font-size:16px;fill:#e2e8f0}
+    .m{font-size:13px;fill:#cbd5e1}
+    .v{font-size:18px;font-weight:700;fill:#f1f5f9}
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="399" rx="20" fill="#0f172a" stroke="#334155"/>
+  <text class="f h" x="28" y="42">Tokens per second (higher is faster)</text>
+
+  <!-- legend -->
+  <rect x="640" y="26" width="16" height="16" rx="4" fill="#2dd4bf"/>
+  <text class="f m" x="662" y="39">CPU</text>
+  <rect x="712" y="26" width="16" height="16" rx="4" fill="#fbbf24"/>
+  <text class="f m" x="734" y="39">Vulkan GPU</text>
+
+  <!-- axis -->
+  <line x1="330" y1="64" x2="330" y2="300" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- row 1: 106 tokens/s -> 440 px -->
+  <text class="f b" x="28" y="92">Qwen3-0.6B</text>
+  <text class="f m" x="28" y="112">0.4 GB file, about 1.6 GB RAM</text>
+  <rect x="330" y="78" width="440" height="36" rx="6" fill="#2dd4bf"/>
+  <text class="f v" x="780" y="103">106</text>
+
+  <!-- row 2: 52.7 -> 219 px -->
+  <text class="f b" x="28" y="152">Nemotron 3 Nano 4B</text>
+  <text class="f m" x="28" y="172">2.7 GiB file, about 2.8 GiB of GPU memory</text>
+  <rect x="330" y="138" width="219" height="36" rx="6" fill="#fbbf24"/>
+  <text class="f v" x="559" y="163">52.7</text>
+
+  <!-- row 3: 25.6 -> 106 px -->
+  <text class="f b" x="28" y="212">Nemotron 3 Nano 4B</text>
+  <text class="f m" x="28" y="232">2.7 GiB file, about 3.2 GB RAM</text>
+  <rect x="330" y="198" width="106" height="36" rx="6" fill="#2dd4bf"/>
+  <text class="f v" x="446" y="223">25.6</text>
+
+  <!-- row 4: 9.2 -> 38 px -->
+  <text class="f b" x="28" y="272">Nemotron Nano 9B v2</text>
+  <text class="f m" x="28" y="292">6.1 GiB file, about 7.2 GB RAM</text>
+  <rect x="330" y="258" width="38" height="36" rx="6" fill="#2dd4bf"/>
+  <text class="f v" x="378" y="283">9.2</text>
+
+  <!-- note -->
+  <rect x="24" y="322" width="852" height="58" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="50" cy="351" r="6" fill="#fbbf24"/>
+  <text class="f m" x="70" y="346">One PC, one request per model, warm disk cache, not run from a USB stick. Single</text>
+  <text class="f m" x="70" y="366">measurements, not a benchmark and not a guarantee: your speed depends on your PC.</text>
+</svg>

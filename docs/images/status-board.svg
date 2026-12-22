@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="sb-title sb-desc">
+  <title id="sb-title">What has and has not been tested</title>
+  <desc id="sb-desc">Three columns. Tested: unit tests and an end-to-end test with a fake server; real llama.cpp and three real models on Windows with the CPU; Vulkan on one NVIDIA laptop GPU, about twice as fast as the CPU; CUDA, and Vulkan on AMD and Intel cards, reported as tried by the owner with the details not recorded; tool calling with one model and one made-up function; the wizard building a pack from the real GitHub and Hugging Face; the server stopping when llm-run is killed on Windows, with a fake server. Partly tested: Linux, where one real model ran in a virtual machine; macOS, where one model answered on a GitHub Actions runner, not on a real Mac or stick; pulling the USB stick, measured only with simulated sticks (Linux, and Windows in a virtual machine) and not tried on macOS. Not tested: a clean physical Windows PC without the Visual C++ runtime; slow real USB sticks and real exFAT or NTFS sticks (one FAT32 stick was tried on one Windows PC); a person using the wizard in a browser end to end; antivirus reaction to the unsigned programs.</desc>
+  <style>
+    .f{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .h{font-size:22px;font-weight:700;fill:#0f172a}
+    .b{font-size:15px;fill:#e2e8f0}
+    .m{font-size:14px;fill:#cbd5e1}
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="519" rx="20" fill="#0f172a" stroke="#334155"/>
+
+  <!-- Tested -->
+  <rect x="24" y="24" width="276" height="454" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="24" y="24" width="276" height="52" rx="16" fill="#4ade80"/>
+  <rect x="24" y="60" width="276" height="16" fill="#4ade80"/>
+  <text class="f h" x="44" y="58">Tested</text>
+  <circle cx="46" cy="104" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="104">Unit tests and an end-to-end</text>
+  <text class="f b" x="62" y="124">test with a fake server</text>
+  <circle cx="46" cy="158" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="158">Real llama.cpp and 3 real</text>
+  <text class="f b" x="62" y="178">models on Windows (CPU)</text>
+  <circle cx="46" cy="212" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="212">Vulkan on one NVIDIA laptop</text>
+  <text class="f b" x="62" y="232">GPU: about 2x the CPU speed</text>
+  <circle cx="46" cy="266" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="266">Tool calling: one model, one</text>
+  <text class="f b" x="62" y="286">made-up function</text>
+  <circle cx="46" cy="320" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="320">Wizard builds a pack from the</text>
+  <text class="f b" x="62" y="340">real GitHub and Hugging Face</text>
+  <circle cx="46" cy="374" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="374">Server stops when llm-run is</text>
+  <text class="f b" x="62" y="394">killed (Windows, fake server)</text>
+  <circle cx="46" cy="428" r="5" fill="#4ade80"/>
+  <text class="f b" x="62" y="428">CUDA, and Vulkan on AMD and</text>
+  <text class="f b" x="62" y="448">Intel cards: reported by the</text>
+  <text class="f b" x="62" y="468">owner, details not recorded</text>
+
+  <!-- Partly -->
+  <rect x="312" y="24" width="276" height="454" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="312" y="24" width="276" height="52" rx="16" fill="#fbbf24"/>
+  <rect x="312" y="60" width="276" height="16" fill="#fbbf24"/>
+  <text class="f h" x="332" y="58">Partly tested</text>
+  <circle cx="334" cy="104" r="5" fill="#fbbf24"/>
+  <text class="f b" x="350" y="104">Linux: one real model ran</text>
+  <text class="f b" x="350" y="124">in a VM</text>
+  <circle cx="334" cy="158" r="5" fill="#fbbf24"/>
+  <text class="f b" x="350" y="158">macOS: one model answered</text>
+  <text class="f b" x="350" y="178">on a CI runner, not a real</text>
+  <text class="f b" x="350" y="198">Mac or stick</text>
+  <circle cx="334" cy="232" r="5" fill="#fbbf24"/>
+  <text class="f b" x="350" y="232">Stick pulled: only Linux,</text>
+  <text class="f b" x="350" y="252">simulated. Not tried on</text>
+  <text class="f b" x="350" y="272">Windows or macOS</text>
+
+  <!-- Not tested -->
+  <rect x="600" y="24" width="276" height="454" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="600" y="24" width="276" height="52" rx="16" fill="#fb7185"/>
+  <rect x="600" y="60" width="276" height="16" fill="#fb7185"/>
+  <text class="f h" x="620" y="58">Not tested</text>
+  <circle cx="622" cy="104" r="5" fill="#fb7185"/>
+  <text class="f b" x="638" y="104">A clean physical Windows PC</text>
+  <text class="f b" x="638" y="124">without Visual C++ runtime</text>
+  <circle cx="622" cy="158" r="5" fill="#fb7185"/>
+  <text class="f b" x="638" y="158">Slow real USB sticks, and real</text>
+  <text class="f b" x="638" y="178">exFAT or NTFS sticks</text>
+  <circle cx="622" cy="212" r="5" fill="#fb7185"/>
+  <text class="f b" x="638" y="212">A person using the wizard in</text>
+  <text class="f b" x="638" y="232">a browser, end to end</text>
+  <circle cx="622" cy="266" r="5" fill="#fb7185"/>
+  <text class="f b" x="638" y="266">How antivirus tools react to</text>
+  <text class="f b" x="638" y="286">the unsigned programs</text>
+
+  <text class="f m" x="450" y="506" text-anchor="middle">Details and dates are in the table below.</text>
+</svg>

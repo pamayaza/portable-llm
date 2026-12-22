@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="960" height="570" role="img" aria-labelledby="pl-title pl-desc">
+<title id="pl-title">Folder layout of a finished pack</title>
+<desc id="pl-desc">A folder tree. The pack folder holds pack.json, llm-run.exe, models with a Qwen3-0.6B-Q4_K_M.gguf file, bin/windows/cpu with llama-server.exe and the rest of the llama.cpp release's files, licenses with llama.cpp-LICENSE.txt, and data. The launcher, the model files and the runtime are added by you, pack.json and the licenses folder content are created by llm-pack, and data is created when you run.</desc>
+<rect x="1" y="1" width="958" height="568" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+<text x="40" y="54" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#f8fafc">Inside a pack</text>
+<text x="920" y="54" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8">Windows example</text>
+<circle cx="48" cy="88" r="7" fill="#2dd4bf"/>
+<text x="64" y="94" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#e2e8f0">you add</text>
+<rect x="190" y="81" width="14" height="14" rx="3" fill="#60a5fa"/>
+<text x="212" y="94" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#e2e8f0">llm-pack creates</text>
+<path d="M410 79 L419 88 L410 97 L401 88 Z" fill="#fbbf24"/>
+<text x="428" y="94" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#e2e8f0">created when you run</text>
+<line x1="40" y1="116" x2="920" y2="116" stroke="#334155" stroke-width="1"/>
+<path d="M64 158 V484" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M64 178 H88" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M64 212 H88" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M64 246 H88" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M64 314 H88" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M64 416 H88" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M64 484 H88" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 256 V280" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 280 H132" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 324 V382" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 348 H132" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 382 H132" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 426 V450" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<path d="M110 450 H132" stroke="#64748b" stroke-width="1.5" fill="none"/>
+<text x="44" y="150" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#e2e8f0">pack/</text>
+<text x="424" y="150" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">One ordinary folder you can copy</text>
+<text x="98" y="184" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#60a5fa">pack.json</text>
+<rect x="393" y="172" width="14" height="14" rx="3" fill="#60a5fa"/>
+<text x="424" y="184" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">Lists models and runtimes, with hashes</text>
+<text x="98" y="218" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#2dd4bf">llm-run.exe</text>
+<circle cx="400" cy="212" r="7" fill="#2dd4bf"/>
+<text x="424" y="218" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">The launcher: you copy it here</text>
+<text x="98" y="252" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#2dd4bf">models/</text>
+<circle cx="400" cy="246" r="7" fill="#2dd4bf"/>
+<text x="424" y="252" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">Made by init; you add the .gguf files</text>
+<text x="140" y="286" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#2dd4bf">Qwen3-0.6B-Q4_K_M.gguf</text>
+<circle cx="400" cy="280" r="7" fill="#2dd4bf"/>
+<text x="424" y="286" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">A model (example), about 0.4 GB</text>
+<text x="98" y="320" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#2dd4bf">bin/windows/cpu/</text>
+<circle cx="400" cy="314" r="7" fill="#2dd4bf"/>
+<text x="424" y="320" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">A runtime folder: you add it</text>
+<text x="140" y="354" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#2dd4bf">llama-server.exe</text>
+<circle cx="400" cy="348" r="7" fill="#2dd4bf"/>
+<text x="424" y="354" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">Runs the model, serves the chat</text>
+<text x="140" y="388" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#2dd4bf">(more release files)</text>
+<circle cx="400" cy="382" r="7" fill="#2dd4bf"/>
+<text x="424" y="388" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">The rest of the llama.cpp release</text>
+<text x="98" y="422" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#60a5fa">licenses/</text>
+<rect x="393" y="410" width="14" height="14" rx="3" fill="#60a5fa"/>
+<text x="424" y="422" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">Legal notices travel with the pack</text>
+<text x="140" y="456" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" fill="#60a5fa">llama.cpp-LICENSE.txt</text>
+<rect x="393" y="444" width="14" height="14" rx="3" fill="#60a5fa"/>
+<text x="424" y="456" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">License text of llama.cpp</text>
+<text x="98" y="490" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="18" font-weight="700" fill="#fbbf24">data/</text>
+<path d="M400 475 L409 484 L400 493 L391 484 Z" fill="#fbbf24"/>
+<text x="424" y="490" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">Created when you run: caches, logs</text>
+<line x1="40" y1="512" x2="920" y2="512" stroke="#334155" stroke-width="1"/>
+<text x="40" y="544" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8">Other systems get their own folder (bin/linux, bin/macos).</text>
+</svg>

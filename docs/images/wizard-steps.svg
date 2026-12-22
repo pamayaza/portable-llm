@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="ws-title ws-desc">
+  <title id="ws-title">The four steps of llm-wizard</title>
+  <desc id="ws-desc">Four cards from left to right. Step 1, Where: pick the drive for the pack; a list of drives with the system drive flagged and a USB drive selected; formatting is optional and asks you first. Step 2, Runtimes: choose a llama.cpp release and the systems the pack must run on, shown as a list of check boxes. Step 3, Models: paste a Hugging Face link or pick a .gguf file from your PC, shown as a text box and a file row. Step 4, Build: review, press Build, watch the progress bar and get a pack that is checked. A caption says this is a schematic drawing and not a screenshot, that the page listens on 127.0.0.1 only and that internet is needed only while it builds.</desc>
+  <style>
+    .f{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .t{font-size:24px;font-weight:700;fill:#f1f5f9}
+    .n{font-size:20px;font-weight:700;fill:#0f172a}
+    .b{font-size:15px;fill:#e2e8f0}
+    .m{font-size:13px;fill:#cbd5e1}
+    .k{font-size:13px;font-weight:700;fill:#0f172a}
+  </style>
+
+  <rect x="0.5" y="0.5" width="899" height="439" rx="20" fill="#0f172a" stroke="#334155"/>
+
+  <!-- Card 1: Where -->
+  <rect x="24" y="24" width="204" height="316" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="54" cy="58" r="16" fill="#2dd4bf"/>
+  <text class="f n" x="54" y="65" text-anchor="middle">1</text>
+  <text class="f t" x="80" y="66">Where</text>
+  <rect x="44" y="94" width="164" height="30" rx="8" fill="#334155"/>
+  <text class="f m" x="54" y="114">C:  system</text>
+  <circle cx="190" cy="109" r="5" fill="#fbbf24"/>
+  <rect x="44" y="132" width="164" height="30" rx="8" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text class="f m" x="54" y="152">E:  USB stick</text>
+  <path d="M 184 148 l 5 5 l 10 -11" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="170" width="164" height="30" rx="8" fill="#334155"/>
+  <text class="f m" x="54" y="190">D:  data</text>
+  <text class="f b" x="44" y="240">Pick the drive.</text>
+  <text class="f b" x="44" y="262">System drives are</text>
+  <text class="f b" x="44" y="284">flagged. Formatting</text>
+  <text class="f b" x="44" y="306">asks you first.</text>
+
+  <!-- Card 2: Runtimes -->
+  <rect x="240" y="24" width="204" height="316" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="270" cy="58" r="16" fill="#2dd4bf"/>
+  <text class="f n" x="270" y="65" text-anchor="middle">2</text>
+  <text class="f t" x="296" y="66">Runtimes</text>
+  <rect x="260" y="98" width="20" height="20" rx="5" fill="#2dd4bf"/>
+  <path d="M 265 108 l 4 4 l 8 -9" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="f b" x="290" y="114">Windows, CPU</text>
+  <rect x="260" y="130" width="20" height="20" rx="5" fill="#2dd4bf"/>
+  <path d="M 265 140 l 4 4 l 8 -9" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="f b" x="290" y="146">Windows, Vulkan</text>
+  <rect x="261" y="163" width="18" height="18" rx="5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <text class="f b" x="290" y="178">Windows, CUDA</text>
+  <rect x="261" y="195" width="18" height="18" rx="5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <text class="f b" x="290" y="210">Linux, macOS</text>
+  <text class="f b" x="260" y="240">Choose a llama.cpp</text>
+  <text class="f b" x="260" y="262">release and the</text>
+  <text class="f b" x="260" y="284">systems the pack</text>
+  <text class="f b" x="260" y="306">must run on.</text>
+
+  <!-- Card 3: Models -->
+  <rect x="456" y="24" width="204" height="316" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="486" cy="58" r="16" fill="#2dd4bf"/>
+  <text class="f n" x="486" y="65" text-anchor="middle">3</text>
+  <text class="f t" x="512" y="66">Models</text>
+  <rect x="476" y="96" width="164" height="34" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <text class="f m" x="486" y="118">huggingface.co/...</text>
+  <rect x="476" y="142" width="164" height="50" rx="8" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text class="f b" x="486" y="163">Qwen3-0.6B</text>
+  <text class="f m" x="486" y="182">Q4_K_M  |  0.4 GB</text>
+  <text class="f b" x="476" y="240">Paste a Hugging Face</text>
+  <text class="f b" x="476" y="262">link, or pick a</text>
+  <text class="f b" x="476" y="284">.gguf file from</text>
+  <text class="f b" x="476" y="306">your PC.</text>
+
+  <!-- Card 4: Build -->
+  <rect x="672" y="24" width="204" height="316" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="702" cy="58" r="16" fill="#2dd4bf"/>
+  <text class="f n" x="702" y="65" text-anchor="middle">4</text>
+  <text class="f t" x="728" y="66">Build</text>
+  <rect x="692" y="98" width="164" height="22" rx="11" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="694" y="100" width="106" height="18" rx="9" fill="#2dd4bf"/>
+  <circle cx="702" cy="144" r="6" fill="#2dd4bf"/>
+  <text class="f m" x="716" y="149">Runtime downloaded</text>
+  <circle cx="702" cy="168" r="6" fill="#fbbf24"/>
+  <text class="f m" x="716" y="173">Model downloading</text>
+  <circle cx="702" cy="192" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <text class="f m" x="716" y="197">Check the pack</text>
+  <text class="f b" x="692" y="240">Review, press Build,</text>
+  <text class="f b" x="692" y="262">watch the progress,</text>
+  <text class="f b" x="692" y="284">and get a pack that</text>
+  <text class="f b" x="692" y="306">is checked.</text>
+
+  <!-- Caption -->
+  <rect x="24" y="360" width="852" height="60" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="52" cy="390" r="6" fill="#fbbf24"/>
+  <text class="f b" x="74" y="386">Schematic drawing, not a screenshot. The page listens on 127.0.0.1 only,</text>
+  <text class="f b" x="74" y="408">and the wizard needs internet only while it builds.</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "id": "meta-llama/Llama-3.2-1B",
+  "private": false,
+  "gated": "manual",
+  "tags": [
+    "license:llama3.2"
+  ],
+  "cardData": {
+    "license": "llama3.2"
+  }
+}

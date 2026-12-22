@@ -1,0 +1,13 @@
+{
+  "id": "unsloth/Qwen3-0.6B-GGUF",
+  "private": false,
+  "gated": false,
+  "tags": [
+    "gguf",
+    "qwen3",
+    "license:apache-2.0"
+  ],
+  "cardData": {
+    "license": "apache-2.0"
+  }
+}

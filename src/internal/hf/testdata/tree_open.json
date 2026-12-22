@@ -1,0 +1,49 @@
+[
+  {
+    "type": "file",
+    "path": ".gitattributes",
+    "size": 3135
+  },
+  {
+    "type": "file",
+    "path": "Qwen3-0.6B-Q4_K_M.gguf",
+    "size": 396705472,
+    "lfs": {
+      "oid": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+      "size": 396705472
+    }
+  },
+  {
+    "type": "directory",
+    "path": "extras",
+    "size": 0
+  },
+  {
+    "type": "file",
+    "path": "Qwen3-0.6B-Q8_0.gguf",
+    "size": 639447744,
+    "lfs": {
+      "oid": "e150ed544dfe6016930c026a93913a5e3184181ebfe6ab2223ae01dd0491784c",
+      "size": 639447744
+    }
+  },
+  {
+    "type": "file",
+    "path": "Qwen3-0.6B-UD-Q4_K_XL.gguf",
+    "size": 405372608,
+    "lfs": {
+      "oid": "ed2dd561f8aa5651cfb198be583269779e26ca6e28c40dba94fc2da4432bde2a",
+      "size": 405372608
+    }
+  },
+  {
+    "type": "file",
+    "path": "README.md",
+    "size": 17082
+  },
+  {
+    "type": "file",
+    "path": "config.json",
+    "size": 752
+  }
+]

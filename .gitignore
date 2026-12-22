@@ -1,0 +1,30 @@
+# Local files, not versioned
+local/
+
+# Build and tool outputs
+dist/
+bin/
+obj/
+node_modules/
+graphify-out/
+.refpack/
+*.exe
+*.dll
+*.test
+*.out
+
+# Models and packs: never in the repo
+*.gguf
+packs/
+*.pack/
+
+# Secrets and local config
+.env
+.env.*
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

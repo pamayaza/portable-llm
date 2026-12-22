@@ -1,0 +1,25 @@
+[
+  {
+    "type": "directory",
+    "path": "Q2_K_L",
+    "size": 0
+  },
+  {
+    "type": "file",
+    "path": "Q2_K_L/Qwen3-235B-A22B-Q2_K_L-00001-of-00002.gguf",
+    "size": 49706580928,
+    "lfs": {
+      "oid": "e74fcd9b5191694ce6c81683f6d07fd2ce666a808364ad0440fe0d226c218aff",
+      "size": 49706580928
+    }
+  },
+  {
+    "type": "file",
+    "path": "Q2_K_L/Qwen3-235B-A22B-Q2_K_L-00002-of-00002.gguf",
+    "size": 36130279712,
+    "lfs": {
+      "oid": "0193919217a0a46d6f88cb89b320058e758e964afca7aa051e0c0c7d60bd2d11",
+      "size": 36130279712
+    }
+  }
+]
