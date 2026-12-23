@@ -38,6 +38,8 @@ No Ollama, no LM Studio, and no installer to run on the PC you plug the stick in
 | **What it never does** | Install anything on the PC, download anything while running a pack, or listen on anything but `127.0.0.1` (only your own PC can reach it). |
 | **Where the engine writes** | `llm-run` points the engine's temp, home, config and cache locations at the pack's `data/` folder. What the real llama-server writes elsewhere has not been checked. |
 
+**Video:** [how to use the stick](docs/videos.md), in five languages (AI-generated voice).
+
 ## What is portable-llm?
 
 portable-llm is three small programs written in Go.

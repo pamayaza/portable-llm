@@ -205,3 +205,18 @@ been checked by this project.
 NOT included. Every model has its own license, which may restrict use or
 redistribution. Read the license of each model before you share a pack that
 contains it. See docs/models-and-licenses.md.
+
+==============================================================================
+7. Voices in the video tutorials
+==============================================================================
+
+Not part of the programs. The narration of the videos linked from
+docs/videos.md was generated with these Piper voices:
+
+- English: en_GB-vctk, speaker p243. VCTK corpus, University of Edinburgh,
+  CC BY 4.0. https://datashare.ed.ac.uk/handle/10283/3443
+- Catalan: ca_ES-upc_pau. UPC Festcat corpus, CC BY-SA 3.0 ES.
+  https://creativecommons.org/licenses/by-sa/3.0/es/
+- Russian: ru_RU-dmitri (CC0), fine-tuned from a base voice trained on
+  Hi-Fi TTS (CC BY 4.0). https://www.openslr.org/109/
+- Spanish: es_ES-davefx (CC0). German: de_DE-thorsten (CC0).
