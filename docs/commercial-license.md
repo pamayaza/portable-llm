@@ -25,7 +25,7 @@ If you are not sure whether your use is commercial, ask before you use it.
 
 ## How to ask
 
-Open an issue on this repository with the title **Commercial license**, and say who you are, what you want to use it for and for how many people or computers. Do not write confidential information in it: an issue is public. The owner will answer there, and will give you a private way to talk if it is needed. The terms are agreed case by case; there is no price list.
+Go to the **Issues** tab of this repository, choose **New issue**, then the **Commercial license** form, and say who you are, what you want to use it for and for how many people or computers. Do not write confidential information in it: an issue is public. The owner will answer there, and will give you a private way to talk if it is needed. The terms are agreed case by case; there is no price list.
 
 ## What this does not change
 

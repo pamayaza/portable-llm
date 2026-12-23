@@ -1,0 +1,49 @@
+name: Commercial license
+description: Ask for a commercial license (companies and any commercial use)
+title: "Commercial license: "
+labels: ["commercial-license"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        portable-llm is free for personal use, study, research, hobby projects and noncommercial organizations. Companies and any commercial use need a commercial license. Read [what needs one](https://github.com/pamayaza/portable-llm/blob/main/docs/commercial-license.md) first.
+
+        **This issue is public.** Do not write confidential information, prices or contract terms here. The owner will answer in this issue and, if it is needed, will give you a private way to continue.
+  - type: input
+    id: who
+    attributes:
+      label: Who are you?
+      description: The name of your company or organization, or say that you are a freelancer or an agency.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of use?
+      options:
+        - Use inside a company
+        - Work for clients (freelancer or agency)
+        - Building packs to sell or to hand to customers
+        - Inside a product or a service
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What do you want to use it for?
+      description: Tell us in a few lines what you would do with it.
+    validations:
+      required: true
+  - type: input
+    id: scale
+    attributes:
+      label: For how many people or computers?
+      description: An approximate number is enough.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: I understand that this issue is public and I have not included confidential information.
+          required: true
